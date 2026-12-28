@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - name: macOS
-            os: macos-26
+            os: macos-26-intel
           - name: Windows
             os: windows-2022
 
