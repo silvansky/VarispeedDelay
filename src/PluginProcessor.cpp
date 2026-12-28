@@ -171,6 +171,7 @@ void VarispeedDelayProcessor::pushSettings()
 
 void VarispeedDelayProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    KIT_TRACE_BLOCK(buffer.getNumSamples(), pSpacing->load(std::memory_order_relaxed));
     juce::ScopedNoDenormals noDenormals;
 
     for (int ch = getTotalNumInputChannels(); ch < getTotalNumOutputChannels(); ++ch)
@@ -226,8 +227,8 @@ void VarispeedDelayProcessor::setCurrentProgram (int index)
 {
     if (presets.numEmbedded() == 0) { currentProgram = 0; return; }
     if (index < 0 || index >= presets.numEmbedded()) return;
-    currentProgram = index;
-    presets.apply (index);
+    presets.selectProgram (index);
+    currentProgram = presets.currentProgram();
 }
 
 const juce::String VarispeedDelayProcessor::getProgramName (int index)
@@ -244,7 +245,7 @@ void VarispeedDelayProcessor::getStateInformation (juce::MemoryBlock& destData)
 
 void VarispeedDelayProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
-    if (auto xml = getXmlFromBinary (data, sizeInBytes))
+    if (auto xml = getXmlFromBinary (data, sizeInBytes); xml && xml->hasTagName (apvts.state.getType()))
         apvts.replaceState (juce::ValueTree::fromXml (*xml));
 }
 

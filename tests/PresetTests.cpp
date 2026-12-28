@@ -210,7 +210,7 @@ void testProcessorBasics()
     {
         for (int ch = 0; ch < 2; ++ch)
             for (int i = 0; i < 512; ++i)
-                buf.setSample (ch, i, 0.3f * std::sin ((b * 512 + i) * 0.01f));
+                buf.setSample (ch, i, 0.3f * std::sin (static_cast<float> (b * 512 + i) * 0.01f));
         p.processBlock (buf, midi);
         for (int ch = 0; ch < 2; ++ch)
             for (int i = 0; i < 512; ++i)
@@ -248,7 +248,7 @@ void testProcessBlockDoesNotAllocate()
 
         for (int ch = 0; ch < 2; ++ch)
             for (int i = 0; i < 512; ++i)
-                buf.setSample (ch, i, 0.3f * std::sin ((b * 512 + i) * 0.01f));
+                buf.setSample (ch, i, 0.3f * std::sin (static_cast<float> (b * 512 + i) * 0.01f));
 
         p.processBlock (buf, midi);
         (void) p.getTailLengthSeconds();

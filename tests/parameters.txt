@@ -1,0 +1,21 @@
+time_ms v1 0.1 20000 step 0 default 0.33064 196.962 1984.341 7666.039
+time_sync v1 0 1 step 1 default 0.00000 0.000 1.000 1.000
+time_div v1 0 14 step 1 default 0.57143 4.000 7.000 10.000 1/32=0.00000 1/16T=0.07143 1/16=0.14286 1/16D=0.21429 1/8T=0.28571 1/8=0.35714 1/8D=0.42857 1/4T=0.50000 1/4=0.57143 1/4D=0.64286 1/2T=0.71429 1/2=0.78571 1/2D=0.85714 1 bar=0.92857 2 bars=1.00000
+time_mode v1 0 1 step 1 default 0.00000 0.000 0.000 1.000 Regrid=0.00000 Bend=1.00000
+speed v1 0.25 4 step 0 default 0.50000 0.500 1.000 2.000
+feedback v1 0 2 step 0 default 0.25000 0.500 1.000 1.500
+fb_type v1 0 1 step 1 default 0.00000 0.000 0.000 1.000 Raw=0.00000 Stable=1.00000
+clip_on v1 0 1 step 1 default 1.00000 0.000 1.000 1.000
+clip_thresh v1 -36 -1 step 0 default 0.85714 -27.250 -18.500 -9.750
+spacing v1 0 2 step 1 default 0.00000 0.000 1.000 2.000 Grid=0.00000 Tape=0.50000 Chain=1.00000
+eq_on v1 0 1 step 1 default 0.00000 0.000 1.000 1.000
+eq_b1 v1 -12 12 step 0 default 0.50000 -6.000 0.000 6.000
+eq_b2 v1 -12 12 step 0 default 0.50000 -6.000 0.000 6.000
+eq_b3 v1 -12 12 step 0 default 0.50000 -6.000 0.000 6.000
+eq_b4 v1 -12 12 step 0 default 0.50000 -6.000 0.000 6.000
+eq_b5 v1 -12 12 step 0 default 0.50000 -6.000 0.000 6.000
+eq_b6 v1 -12 12 step 0 default 0.50000 -6.000 0.000 6.000
+eq_b7 v1 -12 12 step 0 default 0.50000 -6.000 0.000 6.000
+dry v1 0 1 step 0 default 1.00000 0.250 0.500 0.750
+wet v1 0 1 step 0 default 0.50000 0.250 0.500 0.750
+direction v1 0 2 step 1 default 0.00000 0.000 1.000 2.000 Forward=0.00000 Reverse=0.50000 Alternate=1.00000

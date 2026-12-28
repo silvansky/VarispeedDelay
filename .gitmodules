@@ -1,3 +1,6 @@
 [submodule "libs/JUCE"]
 	path = libs/JUCE
 	url = https://github.com/juce-framework/JUCE.git
+[submodule "libs/PluginKit"]
+	path = libs/PluginKit
+	url = https://github.com/silvansky/PluginKit.git

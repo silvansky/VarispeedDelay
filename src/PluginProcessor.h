@@ -1,4 +1,5 @@
 #pragma once
+#include "../libs/PluginKit/diagnostics/Trace.h"
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
@@ -62,6 +63,7 @@ public:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
 
 private:
+    KIT_TRACE_MEMBER("VarispeedDelay pSpacing")
     void cacheParameterPointers();
     void pushSettings();
 

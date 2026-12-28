@@ -10,7 +10,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release              # reconfigure after CMakeLists 
 Outputs: `build/VarispeedDelay_artefacts/Release/{Standalone,AU,VST3}/`
 Run: `open build/VarispeedDelay_artefacts/Release/Standalone/VarispeedDelay.app`
 Install AU + auval: `./install-au.sh` (user scope; `--system` needs sudo)
-Tests: `cd build && ctest --output-on-failure` (engine unit tests + preset/parameter tests)
+Tests: `cd build && ctest --output-on-failure` (engine, presets, processor contract and macOS AU)
 
 ## Screenshots
 
@@ -53,7 +53,7 @@ src/DelayEngine.{h,cpp}    generation ring, voice pool, periods, fades, bend, sy
                            plus CHAIN's input ring and chain pool (processChain)
 src/Voice.h                per-voice state
 src/GraphicEQ.{h,cpp}      7 x stereo RBJ peaking biquad, POD coefficients
-src/Presets.{h,cpp}        embedded + user presets, reset-then-overlay apply
+libs/PluginKit/presets/        embedded + user presets, reset-then-overlay apply
 src/LookAndFeel.{h,cpp}    tapedeck palette, knobs, switches, fonts
 src/PluginProcessor.*      APVTS layout, raw pointers, playhead, programs
 src/PluginEditor.*         fixed 800x500 content the editor scales, hover help footer
@@ -180,3 +180,26 @@ to commit them.
 Run the standalone binary directly — `open` does not pass environment variables through.
 Adding a preset file needs a `cmake ..` before it is embedded (CMake globs at configure
 time).
+
+## PluginKit verification
+
+Read [PluginKit instructions](libs/PluginKit/AGENTS.md) before changing the shared
+helpers. Update the gitlink only after publishing and verifying a shared revision.
+Review `tests/parameters.txt` against the previous host contract before changing it.
+Running `ContractTests` without arguments prints the current schema. Keep the VSPD preset environment and unversioned preset loader. Check both legacy and named render commands.
+
+Run from the root with a single-config Release build. The Python check runs CTest,
+checks the required test names and exercises valid and invalid Shot commands.
+
+```sh
+git submodule update --init --recursive
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build --config Release --parallel 4
+cmake --build build --config Release --target VarispeedDelayShot
+python3 libs/PluginKit/scripts/check.py VarispeedDelay contract engine presets --size 800 500 --scenario "rev --param speed=0.5 --param direction=1" --scenario "sync --param time_sync=1 --param spacing=2"
+```
+
+Review `build/shots/` and report skipped AU checks (exit 77). The allocation
+counter covers C++ new and aligned new on the processing thread. Review direct
+C allocations, frees, locks, I/O and long copies separately. Debug tracing uses
+a bounded audio queue drained by the message thread. Release omits the trace.

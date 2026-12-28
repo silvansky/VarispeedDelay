@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
 project(VarispeedDelay VERSION 0.4.0)
 
+include(libs/PluginKit/cmake/PluginKit.cmake)
+
 add_subdirectory(libs/JUCE)
 
 juce_add_plugin(VarispeedDelay
@@ -38,7 +40,6 @@ target_sources(VarispeedDelay PRIVATE
     src/PluginProcessor.cpp
     src/PluginEditor.cpp
     src/LookAndFeel.cpp
-    src/Presets.cpp
 )
 
 # Debug builds always show the preset authoring row; this opts a release build in too.
@@ -53,24 +54,7 @@ target_compile_definitions(VarispeedDelay PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
 )
 
-# Factory presets are authored in the standalone; CMake globs at configure time, so a new
-# preset file needs a `cmake ..` before it is embedded.
-file(GLOB VSPD_PRESET_FILES "${CMAKE_CURRENT_SOURCE_DIR}/presets/*.xml")
-if(VSPD_PRESET_FILES)
-    juce_add_binary_data(VarispeedDelayPresets SOURCES ${VSPD_PRESET_FILES})
-    target_link_libraries(VarispeedDelay PRIVATE VarispeedDelayPresets)
-    target_compile_definitions(VarispeedDelay PRIVATE VSPD_HAS_PRESETS=1)
-endif()
-
-add_custom_target(VarispeedDelay_BuildDate ALL
-    COMMAND ${CMAKE_COMMAND}
-        -DINPUT_FILE=${CMAKE_CURRENT_SOURCE_DIR}/cmake/BuildDate.h.in
-        -DOUTPUT_FILE=${CMAKE_CURRENT_BINARY_DIR}/BuildDate.h
-        -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/BuildDate.cmake
-    COMMENT "Updating build date"
-)
-add_dependencies(VarispeedDelay VarispeedDelay_BuildDate)
-target_include_directories(VarispeedDelay PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+kit_build_date(VarispeedDelay)
 
 target_compile_features(VarispeedDelay PUBLIC cxx_std_20)
 
@@ -126,24 +110,15 @@ target_link_libraries(VarispeedDelayPresetTests
         juce::juce_recommended_warning_flags
 )
 
-# ---- offscreen screenshot tool (renders the editor without a window) --------
-# Out of ALL: docs tooling, and CI has no reason to pay for another JUCE compile.
-add_executable(VarispeedDelayShot EXCLUDE_FROM_ALL tools/Screenshot.cpp)
-add_dependencies(VarispeedDelayShot VarispeedDelay_BuildDate)
-
-target_include_directories(VarispeedDelayShot PRIVATE src ${CMAKE_CURRENT_BINARY_DIR})
-target_compile_features(VarispeedDelayShot PRIVATE cxx_std_20)
-
-target_link_libraries(VarispeedDelayShot
-    PRIVATE
-        VarispeedDelay
-        juce::juce_audio_utils
-        juce::juce_dsp
-        juce::juce_audio_processors
-        juce::juce_recommended_config_flags
-        juce::juce_recommended_warning_flags
-)
-
 enable_testing()
 add_test(NAME engine COMMAND VarispeedDelayTests)
 add_test(NAME presets COMMAND VarispeedDelayPresetTests)
+
+kit_shot(VarispeedDelay)
+kit_tests(VarispeedDelay)
+kit_au(VarispeedDelay)
+
+kit_presets(VarispeedDelay VSPD LEGACY)
+if(BUILD_TESTING)
+    configure_file(tests/partial.xml partial.xml COPYONLY)
+endif()

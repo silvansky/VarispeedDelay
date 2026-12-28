@@ -1,0 +1,4 @@
+<PARAMS plugin="VarispeedDelay" presetVersion="1">
+  <PARAM id="wet" value="0.25"/>
+  <PARAM id="future" value="1"/>
+</PARAMS>

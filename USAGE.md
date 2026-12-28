@@ -179,3 +179,7 @@ adds a preset combo and a `SAVE` button in the title row: dial in a sound, hit S
 the preset is written
 to `$VSPD_PRESET_DIR` (or `~/Documents/VarispeedDelay/Presets`). Applying a preset resets
 every parameter to its default first, so nothing bleeds through from the previous one.
+
+New preset files identify VarispeedDelay and use XML preset version 1. Existing
+unversioned files still load. The loader rejects an incompatible version before
+changing any controls. The host program list contains only embedded presets.
