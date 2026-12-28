@@ -199,7 +199,9 @@ cmake --build build --config Release --target VarispeedDelayShot
 python3 libs/PluginKit/scripts/check.py VarispeedDelay contract engine presets --size 800 500 --scenario "rev --param speed=0.5 --param direction=1" --scenario "sync --param time_sync=1 --param spacing=2"
 ```
 
-Review `build/shots/` and report skipped AU checks (exit 77). The allocation
-counter covers C++ new and aligned new on the processing thread. Review direct
-C allocations, frees, locks, I/O and long copies separately. Debug tracing uses
+Review `build/shots/` and report skipped AU checks (exit 77). The contract
+test checks ordinary and aligned C++ new/delete on the processing thread.
+On macOS it also checks malloc, calloc, realloc and free via a test-only library.
+Check locks, I/O and long copies separately. Shot supports standalone
+`--check-timers` on macOS and Windows. The check script verifies timer delivery. Debug tracing uses
 a bounded audio queue drained by the message thread. Release omits the trace.
