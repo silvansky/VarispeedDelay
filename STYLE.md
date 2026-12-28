@@ -77,7 +77,7 @@ out roughly 15 % small — never use it.
 Tracked text goes through `drawTracked` / `drawTrackedCentred`; JUCE has no letter spacing
 of its own. Static text is drawn in `paint()` at an explicit baseline, not with `Label`s.
 
-**ASCII only in string literals** — see the conventions in `CLAUDE.md`. The tempo-sync
+**ASCII only in string literals** — see the conventions in `AGENTS.md`. The tempo-sync
 chip draws its note glyph as a `Path` for exactly this reason.
 
 ## Knobs

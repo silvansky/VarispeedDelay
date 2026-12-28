@@ -49,7 +49,7 @@ ctest --output-on-failure          # engine + preset/parameter unit tests
 
 Artefacts land in `build/VarispeedDelay_artefacts/Release/{Standalone,AU,VST3}/`.
 The UI screenshot above is regenerated offscreen, without running the app, by the
-`VarispeedDelayShot` target - see `CLAUDE.md`.
+`VarispeedDelayShot` target - see `AGENTS.md`.
 `./install-au.sh` signs the AU, installs it to `~/Library/Audio/Plug-Ins/Components` and
 runs `auval`; `--system` installs to `/Library` instead and asks for sudo.
 
@@ -72,7 +72,7 @@ Prebuilt binaries are on the [releases page](https://github.com/silvansky/Varisp
 | `USAGE.md` | what every control does, and the behaviours that are deliberate rather than bugs |
 | `STYLE.md` | the UI style guide: canvas, palette, type, knob and chip anatomy, interaction rules |
 | `plan.md` | the design: generation/voice model, feedback topologies, fades, sync, phases |
-| `CLAUDE.md` | build commands, conventions, and the engine invariants to know before changing it |
+| `AGENTS.md` | build commands, conventions, and the engine invariants to know before changing it |
 
 ## Licence
 

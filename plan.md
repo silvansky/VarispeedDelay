@@ -755,7 +755,7 @@ nothing else.
 
 `juce_add_binary_data(VarispeedDelayPresets SOURCES presets/*.xml)`, linked into the
 plugin target; the files reach the code as `BinaryData`. CMake globs at configure time, so
-adding a preset needs a `cmake ..` before it appears — note it in CLAUDE.md.
+adding a preset needs a `cmake ..` before it appears — note it in AGENTS.md.
 
 `getNumPrograms` / `getProgramName` / `setCurrentProgram` map onto AU factory presets and
 VST3 program lists, which is why no browser UI is needed in the plugin builds.
@@ -816,7 +816,7 @@ Content is still open — candidates are clean slapback, octave-down wash, runaw
    the engine and UI are settled.
 8. **Validation** — `auval -v aumf Vspd VSil`, pluginval strictness 8, Logic/Reaper smoke
    test, sample rates 44.1/48/96, block sizes 32/512/2048, mono and stereo. Write
-   README.md / USAGE.md / CLAUDE.md.
+   README.md / USAGE.md / AGENTS.md.
 
 ## Tests
 
