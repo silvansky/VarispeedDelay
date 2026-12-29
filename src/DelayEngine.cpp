@@ -90,7 +90,8 @@ void DelayEngine::prepare (double sampleRate, int maxBlockSize, int nch)
 
 void DelayEngine::reset()
 {
-    for (auto& g : gens) { g.buf.clear(); g.resetState(); }
+    // Readers stop at written. A transport jump must not clear six 20-second buffers.
+    for (auto& g : gens) g.resetState();
     for (auto& v : voices) v = Voice{};
     for (auto& c : chains) c = Chain{};
     chainOrder = 0;

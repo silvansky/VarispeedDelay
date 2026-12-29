@@ -119,6 +119,7 @@ public:
     double getMinPeriodMs() const noexcept { return minPeriod / sr * 1000.0; }
 
     // test hooks
+    bool isGenCleared (int slot) const noexcept { return gens[slot].buf.hasBeenCleared(); }
     int  getGenWritten (int slot) const noexcept { return gens[slot].written; }
     const Voice& getVoice (int i) const noexcept { return voices[i]; }
     double getEffectiveTimeSamples() const noexcept { return tEff; }

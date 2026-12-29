@@ -244,7 +244,7 @@ void testVoiceAndBufferLimits()
     r.s.timeMs = 60.0;
     r.apply();
 
-    r.run ((int) (kSr * 20), [] (int i) { return 0.2f * std::sin (i * 0.01f); });
+    r.run ((int) (kSr * 20), [] (int i) { return 0.2f * std::sin ((float) i * 0.01f); });
 
     check (r.engine.maxConcurrentVoices() <= kMaxVoices, "voice count never exceeds kMaxVoices");
     check (! r.engine.readOverrun(), "no read past written length");
@@ -259,7 +259,7 @@ void testSpeedSweep()
     r.s.speed = 0.25;
     r.apply();
 
-    r.run ((int) (kSr * 2), [] (int i) { return 0.3f * std::sin (i * 0.02f); });
+    r.run ((int) (kSr * 2), [] (int i) { return 0.3f * std::sin ((float) i * 0.02f); });
 
     // sweep 0.25 -> 4 over 4 seconds
     const int sweepLen = (int) (kSr * 4);
@@ -270,7 +270,7 @@ void testSpeedSweep()
         r.s.speed = std::pow (2.0, -2.0 + 4.0 * p);
         r.apply();
         r.run (juce::jmin (kBlock, sweepLen - done),
-               [] (int i) { return 0.3f * std::sin (i * 0.02f); });
+               [] (int i) { return 0.3f * std::sin ((float) i * 0.02f); });
     }
 
     check (r.allFinite(), "no NaN after a 0.25 -> 4 sweep");
@@ -291,12 +291,12 @@ void testRegridShrink()
     r.s.timeMode = TimeMode::Regrid;
     r.apply();
 
-    r.run ((int) (kSr * 1.0), [] (int i) { return 0.3f * std::sin (i * 0.01f); });
+    r.run ((int) (kSr * 1.0), [] (int i) { return 0.3f * std::sin ((float) i * 0.01f); });
 
     r.s.timeMs = 200.0;
     r.apply();
     const int before = r.written;
-    r.run ((int) (kSr * 2.0), [] (int i) { return 0.3f * std::sin (i * 0.01f); });
+    r.run ((int) (kSr * 2.0), [] (int i) { return 0.3f * std::sin ((float) i * 0.01f); });
 
     // a boundary must have happened within one new period (200 ms)
     checkNear (r.engine.getEffectiveTimeSamples(), 0.2 * kSr, 1.0, "regrid snaps T immediately");
@@ -349,7 +349,7 @@ void testBendDrag()
     r.s.speed = 1.0;
     r.s.feedback = 0.5f;
     r.apply();
-    r.run ((int) kSr, [] (int i) { return 0.3f * std::sin (i * 0.05f); });
+    r.run ((int) kSr, [] (int i) { return 0.3f * std::sin ((float) i * 0.05f); });
 
     // 500 -> 400 ms over one second: a 0.1 s move per 1 s of audio, so the honest doppler
     // is m = 1.1. Anything near the 4x rate limit is the staircase leaking through.
@@ -364,7 +364,7 @@ void testBendDrag()
         r.apply();
         for (int c = 0; c < perStep; ++c)
         {
-            r.run (chunk, [] (int i) { return 0.3f * std::sin (i * 0.05f); });
+            r.run (chunk, [] (int i) { return 0.3f * std::sin ((float) i * 0.05f); });
             minM = juce::jmin (minM, r.engine.getBendFactor());
             maxM = juce::jmax (maxM, r.engine.getBendFactor());
         }
@@ -374,7 +374,7 @@ void testBendDrag()
     check (minM >= 0.99, "and never lurches back the other way");
     check (r.allFinite(), "finite through the drag");
 
-    r.run ((int) (kSr * 0.5), [] (int i) { return 0.3f * std::sin (i * 0.05f); });
+    r.run ((int) (kSr * 0.5), [] (int i) { return 0.3f * std::sin ((float) i * 0.05f); });
     checkNear (r.engine.getBendFactor(), 1.0, 1.0e-9, "settles back to unity after the drag");
     checkNear (r.engine.getEffectiveTimeSamples(), 0.4 * kSr, 1.0, "and lands on the new time");
 }
@@ -484,7 +484,7 @@ void testClipThreshold()
         r.s.dry = 0.0f;
         r.s.wet = 1.0f;
         r.apply();
-        r.run ((int) (kSr * 2), [] (int i) { return i < 2000 ? 0.9f * std::sin (i * 0.05f) : 0.0f; });
+        r.run ((int) (kSr * 2), [] (int i) { return i < 2000 ? 0.9f * std::sin ((float) i * 0.05f) : 0.0f; });
         return r.peak (0, r.written);
     };
 
@@ -525,7 +525,7 @@ void testClipThreshold()
         g.s.feedback = 0.9f;
         g.s.timeMs = 60.0;
         g.apply();
-        g.run ((int) (kSr * 0.5), [amp] (int i) { return amp * std::sin (i * 0.05f); });
+        g.run ((int) (kSr * 0.5), [amp] (int i) { return amp * std::sin ((float) i * 0.05f); });
         return g.engine.isClipping();
     };
 
@@ -542,7 +542,7 @@ void testRunawayBounded()
     r.s.timeMs = 120.0;
     r.s.speed = 0.75;
     r.apply();
-    r.run ((int) (kSr * 30), [] (int i) { return 0.4f * std::sin (i * 0.017f); });
+    r.run ((int) (kSr * 30), [] (int i) { return 0.4f * std::sin ((float) i * 0.017f); });
 
     check (r.allFinite(), "fb = 2 stays finite over 30 s");
     check (r.peak (0, r.written) <= kSafetyClamp * (float) kMaxVoices + 1.0f, "runaway stays bounded");
@@ -559,7 +559,7 @@ void testTapeSpacing()
         r.s.feedback = 0.7f;
         r.s.timeMs = 120.0;
         r.apply();
-        r.run ((int) (kSr * 2), [] (int i) { return 0.3f * std::sin (i * 0.01f); });
+        r.run ((int) (kSr * 2), [] (int i) { return 0.3f * std::sin ((float) i * 0.01f); });
         return r.left;
     };
 
@@ -1150,7 +1150,7 @@ void testNoAllocationInProcess()
 
         for (int i = 0; i < kBlock; ++i)
         {
-            const float x = 0.3f * std::sin ((b * kBlock + i) * 0.01f);
+            const float x = 0.3f * std::sin ((float) (b * kBlock + i) * 0.01f);
             buf.setSample (0, i, x);
             buf.setSample (1, i, x);
         }
@@ -1343,7 +1343,7 @@ void testMonoAndBlockSizes()
             {
                 for (int ch = 0; ch < nch; ++ch)
                     for (int i = 0; i < block; ++i)
-                        buf.setSample (ch, i, 0.3f * std::sin ((b * block + i) * 0.01f));
+                        buf.setSample (ch, i, 0.3f * std::sin ((float) (b * block + i) * 0.01f));
                 e.process (buf);
                 for (int ch = 0; ch < nch; ++ch)
                     for (int i = 0; i < block; ++i)
@@ -1434,7 +1434,7 @@ void testAlternateFlipsEveryOtherRepetition()
 
 void testAlternateStableIsLossless()
 {
-    auto sig = [] (int i) { return 0.5f * std::sin (i * 0.011f) * std::cos (i * 0.0031f); };
+    auto sig = [] (int i) { return 0.5f * std::sin ((float) i * 0.011f) * std::cos ((float) i * 0.0031f); };
 
     Rig r;
     r.s.speed = 1.0;
@@ -1467,7 +1467,7 @@ void testReverseStaysInsideWhatIsWritten()
     bool inRange = true;
     for (int b = 0; b < 40; ++b)
     {
-        r.run (kRevT / 4, [] (int i) { return 0.3f * std::sin (i * 0.02f); });
+        r.run (kRevT / 4, [] (int i) { return 0.3f * std::sin ((float) i * 0.02f); });
 
         for (int i = 0; i < kMaxVoices; ++i)
         {
@@ -1485,7 +1485,7 @@ void testReverseStaysInsideWhatIsWritten()
 
 void testDirectionSwitchIsClickFree()
 {
-    auto tone = [] (int i) { return 0.4f * std::sin (i * 0.017f); };
+    auto tone = [] (int i) { return 0.4f * std::sin ((float) i * 0.017f); };
 
     for (double speed : { 1.0, 0.5 })
     {
